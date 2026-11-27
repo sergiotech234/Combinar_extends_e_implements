@@ -1,4 +1,33 @@
-package PACKAGE_NAME;
+public class Futbolista extends Deportista implements Comparable<Futbolista>, Exportable {
+    int goles;
 
-public class Futbolista {
+    public Futbolista(String nombre, int goles) {
+        super(nombre);
+        if (goles < 0) {
+            throw new IllegalArgumentException("Los goles no pueden ser negativos");
+        }
+        this.goles = goles;
+    }
+
+    @Override
+    public double calcularPuntuacion() {
+        return goles*3;
+    }
+
+    @Override
+    public String exportar() {
+        return nombre+";"+calcularPuntuacion();
+    }
+
+    @Override
+    public int compareTo(Futbolista o) {
+        return Integer.compare(o.goles,this.goles);
+    }
+
+    @Override
+    public String toString() {
+        return "Futbolista " + nombre + " (" + goles
+                + " goles, puntuación: " + calcularPuntuacion() +
+                ")";
+    }
 }
